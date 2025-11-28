@@ -1,1 +1,12 @@
-/venv/
+venv/
+# Local History for Visual Studio Code
+.history/
+
+.mypy_cache
+
+# папки со статикой и медиа
+media/
+
+sent_emails/
+
+init_data.json
