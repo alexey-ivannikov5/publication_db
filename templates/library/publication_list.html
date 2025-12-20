@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Список публикаций</h2>
+
+    <div class="row justify-content-center">
+    <div class="col-lg-8"> 
+        <div class="row row-cols-1 g-4">
+             {% for publication in publications %}
+            <div class="col">
+                {% include 'includes/publication_card.html' %}
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Публикаций пока нет.
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+{% include "includes/paginator.html" %}
+
+
+{% endblock %}

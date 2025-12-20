@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактирование{% else %}Создание{% endif %} публикации
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                
+                <h2 class="card-title mb-4">
+                    {% if form.instance.pk %}
+                        Редактирование публикации
+                    {% else %}
+                        Новая публикация
+                    {% endif %}
+                </h2>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{% if form.instance.pk %}{% url 'library:publication_detail' form.instance.slug %}{% else %}{% url 'library:publication_list' %}{% endif %}" class="btn btn-secondary">
+                            Отмена
+                        </a>
+                    
+                        <button type="submit" class="btn btn-primary">
+                            {% if form.instance.pk %}
+                                Сохранить изменения
+                            {% else %}
+                                Создать публикацию
+                            {% endif %}
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

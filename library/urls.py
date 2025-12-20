@@ -4,7 +4,6 @@ from . import views
 app_name = 'library'
 
 urlpatterns = [
-    path("index/", views.index, name="index"),
     path('', views.PublicationListView.as_view(), name='publication_list'),
     path('create/', views.PublicationCreateView.as_view(),
          name='publication_create'),

@@ -6,7 +6,7 @@ venv/
 
 # папки со статикой и медиа
 media/
-
+db.sqlite3
 sent_emails/
 
 init_data.json

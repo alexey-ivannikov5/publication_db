@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ publication.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'library:publication_list' %}">Все публикации</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ publication.category.name }}</li>
+            </ol>
+        </nav>
+
+        <h1 class="fw-bold mb-3">{{ publication.title }}</h1>
+
+        <div class="d-flex align-items-center text-muted mb-4">
+            <div class="me-3">
+                <i class="bi bi-person-circle"></i>
+                <a href="{% url 'users:profile_detail' publication.author.username %}" class="text-decoration-none text-secondary fw-bold">
+                    {{ publication.author.get_full_name|default:publication.author.username }}
+                </a>
+            </div>
+            <div class="me-3">
+                <i class="bi bi-calendar3"></i>
+                {{ publication.created_at|date:"d E Y" }}
+            </div>
+            
+            {% if publication.status == 'draft' %}
+                <span class="badge bg-warning text-dark">Черновик</span>
+            {% endif %}
+        </div>
+
+        {% if publication.image %}
+            <div class="mb-4">
+                <img src="{{ publication.image.url }}" class="img-fluid rounded w-100 shadow-sm" alt="{{ publication.title }}">
+            </div>
+        {% endif %}
+
+        {% if publication.short_description %}
+            <div class="p-4 mb-4 bg-light border-start border-4 border-primary rounded">
+                <p class="lead mb-0 fst-italic">
+                    {{ publication.short_description }}
+                </p>
+            </div>
+        {% endif %}
+
+
+        {% if publication.file %}
+            <div class="card mb-4 border-primary">
+                <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div>
+                        <h5 class="card-title mb-1"><i class="bi bi-file-earmark-pdf text-danger"></i> Файл публикации</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Доступна полная версия документа для скачивания.
+                        </p>
+                    </div>
+                    <a href="{{ publication.file.url }}" class="btn btn-primary" download>
+                        <i class="bi bi-download"></i> Скачать
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if publication.content %}
+            <div class="article-content fs-5 lh-lg mb-5">
+                {{ publication.content|linebreaks }}
+            </div>
+        {% else %}
+            {% if publication.file %}
+                <p class="text-center text-muted my-5">
+                    <em>Текст публикации не представлен на странице. Пожалуйста, скачайте файл выше.</em>
+                </p>
+            {% endif %}
+        {% endif %}
+
+        {% if publication.tags.exists %}
+            <div class="mb-5">
+                <strong class="me-2"><i class="bi bi-tags"></i> Теги:</strong>
+                {% for tag in publication.tags.all %}
+                    <span class="badge bg-secondary me-1">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <hr>
+
+        {% if user == publication.author %}
+            <div class="d-flex gap-2 justify-content-end mb-5">
+                <a href="{% url 'library:publication_update' publication.slug %}" class="btn btn-outline-warning">
+                    <i class="bi bi-pencil"></i> Редактировать
+                </a>
+                <a href="{% url 'library:publication_delete' publication.slug %}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i> Удалить
+                </a>
+            </div>
+        {% endif %}
+        
+    </div>
+</div>
+{% endblock %}
