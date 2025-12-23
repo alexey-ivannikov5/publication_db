@@ -93,42 +93,44 @@
     </div>
 
     <div class="row row-cols-1 row-cols-lg-2 g-4">
-      {% for publication in publications %}
-      <div class="col position-relative">
-
-        {% include 'includes/publication_card.html' %}
-        {% if request.user == profile_user %}
-        <div
-          class="position-absolute top-0 end-0 mt-3 me-3"
-          style="z-index: 10"
-        >
-          {% if publication.status == 'draft' %}
-          <span class="badge bg-warning text-dark shadow-sm">Черновик</span>
-          {% else %}
-          <span class="badge bg-success shadow-sm">Опубликовано</span>
-          {% endif %}
+    {% for publication in publications %}
+        <div class="col">
+            <div class="h-100 position-relative">
+                {% if request.user == profile_user %}
+                    {% if publication.image %}
+                        <div class="position-absolute top-0 end-0 p-3" style="z-index: 5;">
+                            {% if publication.status == 'draft' %}
+                                <span class="badge bg-warning text-dark shadow">Черновик</span>
+                            {% else %}
+                                <span class="badge bg-success shadow">Опубликовано</span>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="d-flex justify-content-end mb-1">
+                            {% if publication.status == 'draft' %}
+                                <span class="badge bg-warning text-dark border">Черновик</span>
+                            {% else %}
+                                <span class="badge bg-success border">Опубликовано</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+                {% include 'includes/publication_card.html' %}
+                
+            </div>
         </div>
-        {% endif %}
-      </div>
-      {% empty %}
-
-      <div class="col-12">
-        <div class="alert alert-light border text-center py-5">
-          <i class="bi bi-journal-x" style="font-size: 2rem; color: #ccc"></i>
-          <p class="mt-3 text-muted">
-            У этого пользователя пока нет публикаций.
-          </p>
-          {% if request.user == profile_user %}
-          <a
-            href="{% url 'library:publication_create' %}"
-            class="btn btn-primary mt-2"
-            >Создать первую публикацию</a
-          >
-          {% endif %}
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-light border text-center py-5">
+                <i class="bi bi-journal-x" style="font-size: 2rem; color: #ccc;"></i>
+                <p class="mt-3 text-muted">У этого пользователя пока нет публикаций.</p>
+                {% if request.user == profile_user %}
+                    <a href="{% url 'library:publication_create' %}" class="btn btn-primary mt-2">Создать первую публикацию</a>
+                {% endif %}
+            </div>
         </div>
-      </div>
-      {% endfor %}
-    </div>
+    {% endfor %}
+</div>
     {% include "includes/paginator.html" %}
   </div>
 </div>

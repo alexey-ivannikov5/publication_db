@@ -25,6 +25,8 @@ class PublicationListView(ListView):
                 Q(author__first_name__icontains=search_query) | 
                 Q(author__last_name__icontains=search_query) |   
                 Q(tags__name__icontains=search_query)    
+            ).select_related( 
+                'author', 'category'
             ).distinct()
 
         return queryset.order_by('-created_at')
